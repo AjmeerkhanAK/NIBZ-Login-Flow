@@ -6,6 +6,7 @@ import helmet from "helmet";
 import cookieParser from "cookie-parser";
 import http from "http";
 import { Server } from "socket.io";
+import authRoutes from "./routes/authRoutes.js";
 
 import connectDB from "./config/db.js";
 
@@ -26,6 +27,9 @@ app.use(
 
 app.use(express.json());
 app.use(cookieParser());
+
+// Authentication routes
+app.use("/api/auth", authRoutes);
 
 // Test API
 app.get("/", (req, res) => {
