@@ -128,13 +128,22 @@ export const loginUser = async (req, res) => {
 
     const token = generateToken(user._id.toString());
 
-    res.cookie("nibz_token", token, cookieOptions);
+   res.cookie("nibz_token", token, {
+  httpOnly: true,
+  secure: false,
+  sameSite: "lax",
+  maxAge: 7 * 24 * 60 * 60 * 1000
+});
 
-    return res.status(200).json({
-      success: true,
-      message: "Login successful",
-      user: getSafeUser(user)
-    });
+return res.status(200).json({
+  success: true,
+  message: "Login successful",
+  user: {
+    _id: user._id,
+    name: user.name,
+    email: user.email
+  }
+});
 
   } catch (error) {
     console.error("Login Error:", error.message);
@@ -148,10 +157,16 @@ export const loginUser = async (req, res) => {
 
 // GET LOGGED-IN USER
 export const getMe = async (req, res) => {
-  return res.status(200).json({
-    success: true,
-    user: req.user
-  });
+  try {
+    res.status(200).json({
+      success: true,
+      user: req.user
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message
+    });
+  }
 };
 
 // LOGOUT
