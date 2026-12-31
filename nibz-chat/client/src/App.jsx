@@ -1,9 +1,13 @@
+
+import { BrowserRouter } from "react-router-dom";
+
+import AppRoutes from "./routes/AppRoutes";
+
 function App() {
   return (
-    <div>
-      <h1>Welcome to NIBZ Chat</h1>
-      <p>Your real-time messaging application.</p>
-    </div>
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
   );
 }
 
